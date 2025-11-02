@@ -1,5 +1,3 @@
-# System Overview
-
 ## Objective
 Enable farmers to monitor soil, weather, and crop conditions in real time and receive AI-assisted recommendations for irrigation and fertilization.
 
