@@ -1,5 +1,3 @@
-# Troubleshooting — VARTA Project
-
 This document logs all known technical issues, causes, and verified fixes for the VARTA IoT–AI Agritech System.  
 Each entry details the problem, root cause, applied solution, and current status.
 
