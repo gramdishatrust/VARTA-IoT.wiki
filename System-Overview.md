@@ -140,12 +140,11 @@ Enable farmers to monitor soil, weather, and crop conditions in real time and re
 
 **Key Layers**
 1. **Edge (ESP32 Node)**
-   - Reads sensors: SHT30 (Temp/Humidity), Soil Moisture, Soil Temperature.
+   - Reads sensors: SHT40 (Temp/Humidity), Soil Moisture, Soil Temperature.
    - Uses deep sleep for low power.
 
 2. **Communication**
    - MQTT over Wi-Fi for local broker or Firebase for cloud storage.
-   - Telegram Bot for manual control and notifications.
 
 3. **Cloud + AI**
    - Central data store for all farms.
