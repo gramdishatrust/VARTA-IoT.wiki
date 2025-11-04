@@ -16,5 +16,5 @@ Each farm node runs on an ESP32 microcontroller that monitors conditions, contro
 
 ---
 **Maintainer:** Tarun  
-**Repository:** [github.com/oz/varta](https://github.com/oz/varta)
+
 
