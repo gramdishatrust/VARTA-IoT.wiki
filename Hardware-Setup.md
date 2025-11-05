@@ -93,7 +93,7 @@ Avoid resistive sensors (corrode quickly).
 ### DS18B20 (Soil Temperature)
 Interface: OneWire (GPIO 5).  
 Power: 3.3V or 5V.  
-Add 4.7 kΩ pull-up between data and VCC.
+Add 4.7 kΩ pull-up between data and VCC if not onboard.
 
 ## 6. Future Hardware Enhancements
 
