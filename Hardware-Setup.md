@@ -107,7 +107,7 @@ Add 4.7 kΩ pull-up between data and VCC.
 | Test                          | Expected Result |
 |-------------------------------|-----------------|
 | Power from solar to ESP32 stable | ✅             |
-| Sensor readings accurate      | ✅             |
+| Sensor readings accurate      | 🟡 under test             |
 | Deep sleep wake cycle works   | 🟡 under test  |
 | Wi-Fi connection auto-reconnect| ✅            |
 | Battery charges/discharges correctly | ✅        |
