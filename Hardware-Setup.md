@@ -114,4 +114,4 @@ Add 4.7 kΩ pull-up between data and VCC if not onboard.
 
 ## 8. Purchased Materials Links
 
-[Google Sheet Inventory](https://docs.google.com/spreadsheets/d/1mewhTwGHNzeVf3JMQxCgLlUhQLd8rTn_L0Vl78orbV8/edit?gid=0#gid=0)
+[Google Sheet Inventory](https://gramdisha.org/iot-agritech-smallholders/#:~:text=The%20first%20step)
