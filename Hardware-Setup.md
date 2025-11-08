@@ -15,13 +15,13 @@ Assembled on weather-protected board in IP65 enclosure.
 
 ```mermaid
 graph TD
-       SP["☼ Solar Panel (5V 6W)"]
-       CHG["BQ24074 Charger"]
-       BAT["Li-ion Battery (3.7V 10000mAh)"]
-       BOOST["DC-DC Boost (0.9–5V → 5V 600mA)"]
+       SP["☼ Solar Panel<br/>(5V 6W)"]
+       CHG["BQ24074<br/>Charger"]
+       BAT["Li-ion Battery<br/>(3.7V 10000mAh)"]
+       BOOST["DC-DC Boost<br/>(0.9-5V → 5V 600mA)"]
        ESP["ESP32 NodeMCU-32S<br/>VIN: 5V<br/>GND: Common"]
        SHT["SHT40 Temp/Hum<br/>SDA: GPIO 21<br/>SCL: GPIO 22<br/>VCC: 3.3V<br/>GND: Common"]
-       SOIL["Soil Moisture (Capacitive)<br/>OUT: GPIO 32<br/>VCC: 3.3V<br/>GND: Common"]
+       SOIL["Soil Moisture<br/>(Capacitive)<br/>OUT: GPIO 32<br/>VCC: 3.3V<br/>GND: Common"]
        DS18["DS18B20 Soil Temp<br/>Data: GPIO 5 (OneWire)<br/>VCC: 3.3V/5V<br/>GND: Common<br/>Pull-up: 4.7kΩ"]
        SP --> CHG
        CHG --> BAT
