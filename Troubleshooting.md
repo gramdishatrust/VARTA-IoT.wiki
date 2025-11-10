@@ -113,7 +113,7 @@ Soil temperature data now reads and transmits accurately to MQTT.
 
 ---
 
-## 5. Future Tracking
+## Future Tracking
 
 All future entries will follow this format:
 - **Problem**
