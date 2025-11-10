@@ -24,10 +24,10 @@ graph TD
        SOIL["Soil Moisture<br/>(Capacitive)<br/>OUT: GPIO 32<br/>VCC: 3.3V<br/>GND: Common"]
        DS18["DS18B20 Soil Temp<br/>Data: GPIO 5 (OneWire)<br/>VCC: 3.3V/5V<br/>GND: Common<br/>Pull-up: 4.7kΩ"]
        SP --> CHG
-       CHG --> BAT
-       BAT --> CHG
-       CHG --> BOOST
-       BOOST --> ESP
+       CHG -->|Charging| BAT
+       BAT -->|2.5 to 4.2V| CHG
+       CHG -->|~4.5V| BOOST
+       BOOST -->|5V| ESP
        ESP --> SHT
        ESP --> SOIL
        ESP --> DS18
