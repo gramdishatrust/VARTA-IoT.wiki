@@ -16,7 +16,7 @@ Assembled on weather-protected board in IP65 enclosure.
 ```mermaid
 graph TD
        SP["☼ Solar Panel<br/>(5V 6W)"]
-       CHG["BQ24074<br/>Charger"]
+       CHG["CN3065<br/>Charger"]
        BAT["Li-ion Battery<br/>(3.7V 10000mAh)"]
        BOOST["DC-DC Boost<br/>(0.9-5V → 5V 600mA)"]
        ESP["ESP32 NodeMCU-32S<br/>VIN: 5V<br/>GND: Common"]
@@ -25,7 +25,7 @@ graph TD
        DS18["DS18B20 Soil Temp<br/>Data: GPIO 5 (OneWire)<br/>VCC: 3.3V/5V<br/>GND: Common<br/>Pull-up: 4.7kΩ"]
        SP --> CHG
        CHG -->|Charging| BAT
-       BAT -->|2.5 to 4.2V| CHG
+       BAT -->|3.0 to 4.2V| CHG
        CHG -->|~4.5V| BOOST
        BOOST -->|5V| ESP
        ESP --> SHT
@@ -45,7 +45,12 @@ graph TD
        end
 ```
 
-## 3. Power System
+## 3. Circuit Diagram
+
+![diagram](https://raw.githubusercontent.com/Tarun455/IoT-GDT/fdbe21a6d02bd1b1ef213f42686675bdf2f0059b/assets/circuit_diagram.svg)
+
+
+## 4. Power System
 
 ### Components
 
@@ -65,7 +70,7 @@ graph TD
 - 5V line to ESP32 VIN.
 - Common ground for all modules.
 
-## 4. ESP32 Pin Configuration
+## 5. ESP32 Pin Configuration
 
 These pins are specific to the NodeMCU board.
 
@@ -77,7 +82,7 @@ These pins are specific to the NodeMCU board.
 
 All grounds (ESP32, sensors, power) connected together.
 
-## 5. Sensors
+## 6. Sensors
 
 ### SHT40
 Measures ambient temperature/humidity.  
@@ -95,19 +100,19 @@ Interface: OneWire (GPIO 5).
 Power: 3.3V or 5V.  
 Add 4.7 kΩ pull-up between data and VCC if not onboard.
 
-## 6. Future Hardware Enhancements
+## 7. Future Hardware Enhancements
 
 | Feature                  | Purpose                          | Status      |
 |--------------------------|----------------------------------|-------------|
 | LoRa module              | Long-range communication         | Planned     |
 | GSM module               | Cellular backup connectivity     | Planned     |
 
-## 7. Verification Checklist
+## 8. Verification Checklist
 
 | Test                          | Expected Result |
 |-------------------------------|-----------------|
 | Power from solar to ESP32 stable | ✅             |
-| Sensor readings accurate      | 🟡 under test             |
+| Sensor readings accurate      | ✅             |
 | Deep sleep wake cycle works   | 🟡 under test  |
 | Wi-Fi connection auto-reconnect| ✅            |
 | Battery charges/discharges correctly | ✅        |
