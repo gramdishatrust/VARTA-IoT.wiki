@@ -15,34 +15,34 @@ Assembled on weather-protected board in IP65 enclosure.
 
 ```mermaid
 graph TD
-       SP["☼ Solar Panel<br/>(5V 6W)"]
-       CHG["CN3065<br/>Charger"]
-       BAT["Li-ion Battery<br/>(3.7V 10000mAh)"]
-       BOOST["DC-DC Boost<br/>(0.9-5V → 5V 600mA)"]
-       ESP["ESP32 NodeMCU-32S<br/>VIN: 5V<br/>GND: Common"]
-       SHT["SHT40 Temp/Hum<br/>SDA: GPIO 21<br/>SCL: GPIO 22<br/>VCC: 3.3V<br/>GND: Common"]
-       SOIL["Soil Moisture<br/>(Capacitive)<br/>OUT: GPIO 32<br/>VCC: 3.3V<br/>GND: Common"]
-       DS18["DS18B20 Soil Temp<br/>Data: GPIO 5 (OneWire)<br/>VCC: 3.3V/5V<br/>GND: Common<br/>Pull-up: 4.7kΩ"]
-       SP --> CHG
-       CHG -->|Charging| BAT
-       BAT -->|3.0 to 4.2V| CHG
-       CHG -->|~4.5V| BOOST
-       BOOST -->|5V| ESP
-       ESP --> SHT
-       ESP --> SOIL
-       ESP --> DS18
-       subgraph Power["Power Subsystem"]
-           SP
-           CHG
-           BAT
-           BOOST
-       end
-       subgraph Core["Processing & Sensing"]
-           ESP
-           SHT
-           SOIL
-           DS18
-       end
+    %% Power Subsystem
+    %% Aggressively increased spaces &nbsp; to prevent text clipping
+    subgraph Power ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔋 Power Subsystem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+        direction TB
+        SP(" &nbsp;&nbsp;&nbsp;&nbsp; Solar Panel &nbsp;&nbsp;&nbsp;&nbsp; ") --> CHG(" &nbsp;&nbsp;&nbsp;&nbsp; CN3065 Charger &nbsp;&nbsp;&nbsp;&nbsp; ")
+        CHG <--> BAT[("&nbsp;&nbsp;&nbsp;&nbsp; Li-ion Battery &nbsp;&nbsp;&nbsp;&nbsp;")]
+        CHG --> BOOST(" &nbsp;&nbsp;&nbsp;&nbsp; 5V Boost Converter &nbsp;&nbsp;&nbsp;&nbsp; ")
+    end
+
+    %% Processing & Sensing
+    subgraph Core ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🧠 Processing & Sensing&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+        direction TB
+        BOOST -->|5V| ESP(" &nbsp;&nbsp;&nbsp;&nbsp; ESP32 NodeMCU &nbsp;&nbsp;&nbsp;&nbsp; ")
+        ESP -.->|I2C| SHT(" &nbsp;&nbsp;&nbsp;&nbsp; SHT40 Air &nbsp;&nbsp;&nbsp;&nbsp; ")
+        ESP -.->|Analog| SOIL(" &nbsp;&nbsp;&nbsp;&nbsp; Soil Moisture &nbsp;&nbsp;&nbsp;&nbsp; ")
+        ESP -.->|OneWire| DS18(" &nbsp;&nbsp;&nbsp;&nbsp; DS18B20 Soil &nbsp;&nbsp;&nbsp;&nbsp; ")
+    end
+    
+    %% Styling - High Contrast & Sizing
+    %% color:#000 ensures text is black (readable) on the light background
+    classDef defaultNode fill:#fff,stroke:#333,stroke-width:1px,color:#000;
+    classDef batteryNode fill:#a3d977,stroke:#333,stroke-width:1px,color:#000;
+    classDef mcuNode fill:#60a5fa,stroke:#333,stroke-width:1px,color:#000;
+
+    %% Apply classes
+    class SP,CHG,BOOST,SHT,SOIL,DS18 defaultNode;
+    class BAT batteryNode;
+    class ESP mcuNode;
 ```
 
 ## 3. Circuit Diagram
@@ -58,7 +58,7 @@ graph TD
 |--------------------|------------------------|---------------------------|
 | Solar Panel        | 5V / 6W Polycrystalline| Primary energy source     |
 | Battery            | 3.7V 10000 mAh Li-ion | Energy storage            |
-| Charge Controller  | BQ24074                | Battery charging/protection|
+| Charge Controller  | CN3065                | Battery charging/protection|
 | Boost Converter    | DC-DC Boost            | Converts 3.7V → 5V for ESP32|
 
 ### Configuration
