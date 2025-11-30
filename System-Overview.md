@@ -1,7 +1,12 @@
-## Objective
-Enable farmers to monitor soil, weather, and crop conditions in real time and receive AI-assisted recommendations for irrigation and fertilization.
+## 🎯 Objective
+The primary objective is to provide a low-cost, robust, and energy-efficient monitoring solution that delivers actionable insights.          
+By continuously tracking critical parameters—specifically soil moisture, soil temperature, and ambient microclimate—VARTA empowers farmers to:
+- Optimize irrigation schedules (reducing water usage).
+- Prevent crop stress due to temperature extremes or drought.
+- Make data-driven decisions to improve crop yield and quality.
 
-## Architecture
+
+## 🏗️ Architecture
 ```mermaid
    graph LR
     subgraph Power["⚡ Power System"]
@@ -155,6 +160,6 @@ Enable farmers to monitor soil, weather, and crop conditions in real time and re
    - Android app in vernacular language.
    - Displays sensor data, insights, and advisories.
 
-## Multi-Farm Architecture
-Each farm has an independent ESP32 node with a unique device ID.  
+## 🌐 Multi-Farm Architecture
+Each farm will have an independent ESP32 node with a unique device ID.  
 Data is tagged and routed to individual farm dashboards.
