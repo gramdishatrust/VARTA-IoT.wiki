@@ -1,6 +1,6 @@
 Hardware design, wiring layout, and power system configuration for the VARTA IoT Node. Integrates sensing, power regulation, and communication for remote agricultural conditions in mountain regions.
 
-## 1. System Overview
+## 🔭 System Overview
 
 Hardware stack:
 
@@ -11,7 +11,7 @@ Hardware stack:
 
 Assembled on weather-protected board in IP65 enclosure.
 
-## 2. Hardware Block Diagram
+## 📐 Hardware Block Diagram
 
 ```mermaid
 graph TD
@@ -45,12 +45,12 @@ graph TD
     class ESP mcuNode;
 ```
 
-## 3. Circuit Diagram
+## 🔌 Circuit Diagram
 
 ![diagram](https://raw.githubusercontent.com/Tarun455/IoT-GDT/fdbe21a6d02bd1b1ef213f42686675bdf2f0059b/assets/circuit_diagram.svg)
 
 
-## 4. Power System
+## 🔋 Power System
 
 ### Components
 
@@ -70,7 +70,7 @@ graph TD
 - 5V line to ESP32 VIN.
 - Common ground for all modules.
 
-## 5. ESP32 Pin Configuration
+## 📌 ESP32 Pin Configuration
 
 These pins are specific to the NodeMCU board.
 
@@ -82,7 +82,7 @@ These pins are specific to the NodeMCU board.
 
 All grounds (ESP32, sensors, power) connected together.
 
-## 6. Sensors
+## 📡 Sensors
 
 ### SHT40
 Measures ambient temperature/humidity.  
@@ -100,14 +100,14 @@ Interface: OneWire (GPIO 5).
 Power: 3.3V or 5V.  
 Add 4.7 kΩ pull-up between data and VCC if not onboard.
 
-## 7. Future Hardware Enhancements
+## 🚀 Future Hardware Enhancements
 
 | Feature                  | Purpose                          | Status      |
 |--------------------------|----------------------------------|-------------|
 | LoRa module              | Long-range communication         | Planned     |
 | GSM module               | Cellular backup connectivity     | Planned     |
 
-## 8. Verification Checklist
+## 📋 Verification Checklist
 
 | Test                          | Expected Result |
 |-------------------------------|-----------------|
@@ -117,6 +117,6 @@ Add 4.7 kΩ pull-up between data and VCC if not onboard.
 | Wi-Fi connection auto-reconnect| ✅            |
 | Battery charges/discharges correctly | ✅        |
 
-## 8. Purchased Materials Links
+## 🛒 Purchased Materials Links
 
 [Inventory](https://gramdisha.org/iot-agritech-smallholders/#:~:text=The%20first%20step)
