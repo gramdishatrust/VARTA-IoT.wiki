@@ -8,7 +8,7 @@ The firmware uses `System_Frugal` class, which manages all subsystems (WiFi, MQT
 
   * **Entry Point**: `src/main.cpp`
   * **Framework**: [Frugal-IoT](https://github.com/mitra42/frugal-iot)
-  * **Build System**: PlatformIO
+  * **Build System**: [PlatformIO](https://platformio.org/install/ide?install=vscode)
 
 ## 🧩 Core Components
 
