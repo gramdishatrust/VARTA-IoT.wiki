@@ -67,13 +67,14 @@ Debug flags are managed in `platformio.ini`. To enable verbose serial output for
   * `-D SYSTEM_FRUGAL_DEBUG`: Core framework messages.
   * `-D SYSTEM_MQTT_DEBUG`: Connection and publication logs.
   * `-D SENSOR_SOIL_DEBUG`: Raw analog readings for calibration.
+  * `-D SENSOR_DS18B20_DEBUG`: Temperature readings and sensor initialization status. 
 
 ## 📦 Build Environments
 
 The `platformio.ini` file defines environments for various hardware boards. Select the environment that matches your hardware when building.
 
   * `nodemcu-32s`: Standard ESP32 dev board (Default)
-  * `c3_pico`: Lolin C3 Pico (RISC-V)
+  * `c3_pico`: Lolin C3 Pico 
   * `s2_mini`: Lolin S2 Mini
   * `ttgo` / `t3s3`: LoRa-enabled boards (includes LoRaMesher support).
 
@@ -82,5 +83,6 @@ The `platformio.ini` file defines environments for various hardware boards. Sele
 1.  **Clone the Repo**: `git clone https://github.com/tarun455/iot-gdt.git`
 2.  **Open in VS Code**: Ensure the **PlatformIO** extension is installed.
 3.  **Select Environment**: Choose `nodemcu-32s` (or your specific board),
-4.  **Upload**: Connect via USB and click "Upload".
-5.  **Monitor**: Open the Serial Monitor (Baud Rate: `460800`) to view logs.
+4.  **Build**: Click "Build" in the PlatformIO toolbar to compile the firmware. 
+5.  **Upload**: Connect via USB and click "Upload".
+6.  **Monitor**: Open the Serial Monitor (Baud Rate: `460800`) to view logs.
