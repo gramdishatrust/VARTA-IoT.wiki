@@ -1,6 +1,6 @@
 # Firmware Documentation
 
-The VARTA firmware is built upon the **Frugal-IoT framework**, designed to run on ESP32 and ESP8266 microcontrollers. It handles sensor data acquisition, wireless connectivity (WiFi/LoRa), local control logic, and power management.
+The VARTA firmware is built upon the **Frugal-IoT framework**, designed to run on ESP32 and ESP8266 microcontrollers. It handles sensor data acquisition, wireless connectivity, local control logic, and power management.
 
 ## 🏗️ Architecture
 
