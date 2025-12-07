@@ -3,7 +3,7 @@ This guide provides a step-by-step process for assembling and deploying a VARTA 
 * **Prerequisites**: Multimeter for continuity checks, and safety precautions (e.g., unplug power during wiring).
 * **Goal**: A fully operational sensor node streaming soil and climate data to Firebase.
 
-## Part 1: Hardware Assembly
+# Part 1: Hardware Assembly
 
 Assemble the node's components systematically to ensure durability in agricultural environments.
 
@@ -40,7 +40,7 @@ Use the following pinout for the NodeMCU-32S. Verify connections with a multimet
 ⚠️ **Safety Alert**: Connect sensors exclusively to 3.3V pins—using 5V (VIN) risks permanent damage. Test for shorts post-assembly.
 
 
-## Part 2: Software and Firmware
+# Part 2: Software and Firmware
 
 Leverage PlatformIO for an efficient build process, automating dependencies for ESP32 compatibility.
 
