@@ -13,7 +13,6 @@ Each farm node runs on an ESP32 microcontroller that monitors conditions, and up
 - [Farmer App](Farmer-App)
 - [Installation Guide](Installation-Guide)
 - [Troubleshooting](Troubleshooting)
-- [Changelog](Changelog)
 
 ---
 
