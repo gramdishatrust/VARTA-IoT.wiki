@@ -41,7 +41,7 @@ This AI model serves as the "Brain" of the VARTA advisory system:
 1. **Farmer Query**: A farmer asks a question via the mobile app (e.g., "How do I fix nitrogen deficiency naturally?").
 2. **Contextual Analysis**: The system can combine this query with real-time sensor data (Soil Moisture, Temperature) stored in Firebase.
 3. **Advisory Generation**: The Gemma model processes the query (potentially enriched with sensor context) and generates a tailored response.
-4. **Delivery**: The advice is pushed back to the farmer's app.
+4. **Delivery**: The advice is pushed back to the [HimSHIKHAR app](https://play.google.com/store/apps/details?id=com.suspnf.him_shikhar&pcampaignid=web_share).
 
 ## 📊 Future Analytics
 While the current AI focuses on Knowledge Retrieval (QA), the roadmap includes predictive analytics:
@@ -52,5 +52,5 @@ While the current AI focuses on Knowledge Retrieval (QA), the roadmap includes p
 ## 📂 Repository & Resources
 The complete training code and notebooks are available in the AI repository:
 
-* **Repo**: prikshitkverma/Gemma_fine_tuning
+* **Repo**: [prikshitkverma/Gemma_fine_tuning](https://github.com/prikshitkverma/Gemma_fine_tuning)
 * **Key Notebooks**: gemini_1b_it_val.ipynb (Training & Validation Script).
