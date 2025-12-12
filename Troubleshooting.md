@@ -95,21 +95,131 @@ Soil temperature data now reads and transmits accurately to MQTT.
 
 ---
 
-## 4. Ongoing Issues
+## 4. Fixing Incorrect Temperature Readings from SHT40 Sensor
 
-### 4.1 Solar Power Integration  
-**Problem:** When both solar panel and Li-ion battery are connected to the power module, ESP32 experiences unstable voltage and intermittent reboots.  
-**Action:** Reviewing charge–discharge behavior of the power management IC and stabilizing supply with decoupling capacitors and reverse current protection.
+#### Problem
+The SHT40 sensor was showing too-high temperature values (around 32 °C) when the real room temperature was only about 16–20 °C. At the same time, the DS18B20 sensor gave correct readings, so the problem was clearly with the SHT40.
 
-**Status:** 🟡 In Progress
+#### Cause
+The older version of the Frugal-IoT library did not handle the SHT40 sensor properly. The code used the wrong way to convert the raw data from the sensor, which made the temperature appear much higher than it really was.
+
+#### Fix
+The library's sensor driver for SHT40 was updated. This change makes sure the raw data from the SHT40 is turned into accurate temperature and humidity numbers.
+
+#### Result
+SHT40 now reports temperatures that match the real environment and agree with other sensors like DS18B20. Humidity readings are also correct and reliable.
+
+#### Status
+✅ Resolved
 
 ---
 
-### 4.2 Deep Sleep Implementation  
-**Problem:** Need to implement timed deep sleep for ESP32 to conserve power while maintaining Wi-Fi credentials and sensor state between wake cycles.  
-**Action:** Testing RTC memory retention and scheduled wake intervals (e.g. every 15 min) for balanced uptime vs. data freshness.
+## 5. Managing Recovery from BMS Undervoltage Protection in 1S Li-ion Charging Systems
 
-**Status:** 🟡 In Progress
+#### Problem
+Many 1S Li-ion battery packs are equipped with a Battery Management System (BMS) that fully isolates the battery during deep undervoltage to prevent damage. This safety feature can create a challenge: certain charger modules detect the isolated pack as an open circuit and fail to initiate charging, resulting in a "bricked" system that requires manual intervention to recover.
+
+#### Cause
+Different charger ICs handle near-zero battery voltage in distinct ways:
+- The BQ24074 requires a minimum valid battery voltage to start precharge and will not recover isolated packs.
+- Simpler designs like the CN3065 and CN3791 can still deliver a small current even at very low voltages, allowing the battery to rise above the BMS reconnection threshold.
+
+#### Comparison of Charger Modules
+
+| Parameter                  | BQ24074                                   | CN3065                               | CN3791 (12V MPPT)                               |
+|----------------------------|-------------------------------------------|--------------------------------------|-------------------------------------------------|
+| Battery type               | 1S Li-ion                                 | 1S Li-ion                            | 1S Li-ion via MPPT                              |
+| Recovery after BMS cutoff  | Fails – cannot recharge isolated pack     | Passes – precharge recovers pack     | Passes – MPPT output re-energizes BMS input     |
+| Input source               | USB / 5 V adapter                         | USB / 5 V adapter                    | Solar panel 12–18 V (no USB)                    |
+| Charging efficiency        | Medium                                    | Medium                               | High (MPPT tracking)                            |
+| Control features           | Thermal regulation, safety timers         | Simple linear charger                | MPPT, wide input range, higher power            |
+| Complexity                 | High                                      | Low                                  | Medium                                          |
+| Reliability in field       | Low with BMS-protected packs              | High                                 | High (after stable solar integration)           |
+| Direct USB/adapter charging| Yes                                       | Yes                                  | No                                              |
+
+#### Fix
+Implement a **dual-charger workflow**:
+- **Primary**: CN3791 (12V MPPT) for field and solar deployments – maximizes efficiency and works reliably with protected packs under variable solar conditions.
+- **Fallback**: CN3065 for bench testing, development, and direct USB/adapter charging – provides simple, reliable recovery when a stable 5 V source is available.
+
+#### Result
+The system now reliably recovers from BMS undervoltage cutoff in both solar-powered field use and controlled USB charging scenarios. Solar deployments benefit from higher efficiency, while development and maintenance remain straightforward with USB charging.
+
+#### Status
+**Status:** ✅ Resolved
+
+---
+
+## 6. Deep Sleep on ESP32 Devices
+
+#### Problem
+The deep sleep mode (called Power_Deep) did not work well on some ESP32 boards. When set up with just this line:
+
+```cpp
+frugal_iot.configure_power(Power_Deep, SYSTEM_POWER_CYCLE, SYSTEM_POWER_WAKE);
+```
+
+some devices restarted right away instead of sleeping. Many others could not reconnect to Wi-Fi or MQTT after waking up.
+
+#### Cause
+The Frugal-IoT library needs clear values for how long to sleep (cycle time) and how long to stay awake (wake time). If these values are missing or too short, the device gets stuck in quick restart loops. In deep sleep, the ESP32 starts fresh each time it wakes, so it needs enough awake time to connect to Wi-Fi and MQTT again.
+
+#### Fix
+Add simple timing values at the top of `main.cpp`:
+
+```cpp
+#ifndef SYSTEM_POWER_CYCLE
+  #define SYSTEM_POWER_CYCLE 900000  // Total cycle: 15 minutes
+#endif
+
+#ifndef SYSTEM_POWER_WAKE
+  #define SYSTEM_POWER_WAKE 30000     // Stay awake: 30 seconds
+#endif
+```
+
+Then set up deep sleep as before:
+
+```cpp
+frugal_iot.configure_power(Power_Deep, SYSTEM_POWER_CYCLE, SYSTEM_POWER_WAKE);
+```
+
+This gives the library good numbers, stops the quick restarts, and leaves time for the device to reconnect and send data.
+
+#### Result
+Deep sleep now works as expected. The device sleeps for the full time, wakes up, connects to Wi-Fi and MQTT reliably, and then sleeps again. Power use is low, and the system stays stable.
+
+#### Status
+✅ Resolved:  Works well with these clear settings; the library may get better fixes later.
+
+---
+
+## 7. Handling Invalid Sensor Readings from DS18B20 and SHT Sensors
+
+#### Problem
+The DS18B20 temperature sensor sometimes reported 85°C (or 85.0), and the SHT sensor (air temperature and humidity) sometimes reported 0 for both values. These were not real readings and caused incorrect data in the system.
+
+#### Cause
+These specific values are common error codes from the sensors:
+- DS18B20 returns 85°C when the reading fails (for example, due to a loose wire, bad connection, or timing issue).
+- SHT sensor returns 0 for temperature and humidity when the read fails or communication is lost.
+The original code did not check for these error patterns and treated them as normal values.
+
+#### Fix
+Created new validated sensor files that add simple checks for these known bad values:
+
+- `sensor_ds18b20_validated.cpp` and `.h` → rejects readings of exactly 85°C
+- `sensor_sht_validated.cpp` and `.h` → rejects readings where both temperature and humidity are 0
+
+The code now skips publishing if it sees these error values and waits for a good reading instead.
+
+#### Result
+Invalid readings like 85°C from DS18B20 or 0/0 from SHT no longer appear in the data. All reported temperature and humidity values are real and reliable.
+
+#### Future
+This validation will be moved into the main Frugal-IoT library later. Once that update is ready, we can remove these separate validated files from the project.
+
+#### Status
+✅ Resolved
 
 ---
 
