@@ -67,7 +67,6 @@ Debug flags are managed in `platformio.ini`. To enable verbose serial output for
   * `-D SYSTEM_FRUGAL_DEBUG`: Core framework messages.
   * `-D SYSTEM_MQTT_DEBUG`: Connection and publication logs.
   * `-D SENSOR_SOIL_DEBUG`: Raw analog readings for calibration.
-  * `-D SENSOR_DS18B20_DEBUG`: Temperature readings and sensor initialization status. 
 
 ## 📦 Build Environments
 
