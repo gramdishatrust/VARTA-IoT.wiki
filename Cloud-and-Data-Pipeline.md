@@ -137,14 +137,7 @@ The Frugal-IoT framework organizes data hierarchically using the pattern:
 | SHT/humidity        | Ambient Relative Humidity               | %    |
 | soil/value          | Volumetric Water Content (Calibrated)   | %    |
 | ds18b20/value       | Soil Temperature                        | °C   |
-| system/voltage      | Battery/Supply Voltage                  | V    |
+| battery/battery     | Battery/Supply Voltage                  | V    |
 
-## 🔄 Control Pipeline (Bi-directional)
 
-The pipeline allows commands to be sent from the cloud back to devices.
-
-- **Actuator Topic**: `ledbuiltin/on`
-- **Logic**: Used locally by the hysteresis control loop to toggle the built-in LED based on moisture thresholds, but can also be triggered remotely for testing or manual override.
-
----
 
