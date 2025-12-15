@@ -2,121 +2,127 @@ Hardware design, wiring layout, and power system configuration for the VARTA IoT
 
 ## 🔭 System Overview
 
-Hardware stack:
+**Hardware Stack:**
 
-1. **Power Subsystem** — Solar panel, charge controller, Li-ion battery, voltage regulators.
+1. **Power Subsystem** — Solar panel, CN3065 charge controller, Li-ion battery, voltage divider, boost converter.
 2. **Processing Core** — ESP32 NodeMCU-32S microcontroller.
 3. **Sensor Module** — SHT40, Soil Moisture, DS18B20 temperature sensors.
 4. **Communication Interfaces** — Wi-Fi (built-in).
 
-Assembled on weather-protected board in IP65 enclosure.
+Assembled on a weather-protected board in an IP65 enclosure.
 
 ## 📐 Hardware Block Diagram
 
 ```mermaid
 graph TD
     %% Power Subsystem
-    %% Aggressively increased spaces &nbsp; to prevent text clipping
-    subgraph Power ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔋 Power Subsystem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    subgraph Power ["🔋 Power Subsystem"]
         direction TB
-        SP(" &nbsp;&nbsp;&nbsp;&nbsp; Solar Panel &nbsp;&nbsp;&nbsp;&nbsp; ") --> CHG(" &nbsp;&nbsp;&nbsp;&nbsp; CN3065 Charger &nbsp;&nbsp;&nbsp;&nbsp; ")
-        CHG <--> BAT[("&nbsp;&nbsp;&nbsp;&nbsp; Li-ion Battery &nbsp;&nbsp;&nbsp;&nbsp;")]
-        CHG --> BOOST(" &nbsp;&nbsp;&nbsp;&nbsp; 5V Boost Converter &nbsp;&nbsp;&nbsp;&nbsp; ")
+        SP("Solar Panel") --> CHG("CN3065 Charger")
+        CHG <--> BAT["Li-ion Battery"]
+        BAT --> DIV("Voltage Divider")
+        CHG --> BOOST("5V Boost Converter")
     end
 
     %% Processing & Sensing
-    subgraph Core ["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🧠 Processing & Sensing&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    subgraph Core ["🧠 Processing & Sensing"]
         direction TB
-        BOOST -->|5V| ESP(" &nbsp;&nbsp;&nbsp;&nbsp; ESP32 NodeMCU &nbsp;&nbsp;&nbsp;&nbsp; ")
-        ESP -.->|I2C| SHT(" &nbsp;&nbsp;&nbsp;&nbsp; SHT40 Air &nbsp;&nbsp;&nbsp;&nbsp; ")
-        ESP -.->|Analog| SOIL(" &nbsp;&nbsp;&nbsp;&nbsp; Soil Moisture &nbsp;&nbsp;&nbsp;&nbsp; ")
-        ESP -.->|OneWire| DS18(" &nbsp;&nbsp;&nbsp;&nbsp; DS18B20 Soil &nbsp;&nbsp;&nbsp;&nbsp; ")
+        BOOST -->|5V| ESP("ESP32 NodeMCU")
+        DIV -.->|Analog| ESP
+        ESP -.->|I2C| SHT("SHT40 Air")
+        ESP -.->|Analog| SOIL("Soil Moisture")
+        ESP -.->|OneWire| DS18("DS18B20 Soil")
     end
     
     %% Styling - High Contrast & Sizing
-    %% color:#000 ensures text is black (readable) on the light background
     classDef defaultNode fill:#fff,stroke:#333,stroke-width:1px,color:#000;
     classDef batteryNode fill:#a3d977,stroke:#333,stroke-width:1px,color:#000;
     classDef mcuNode fill:#60a5fa,stroke:#333,stroke-width:1px,color:#000;
 
     %% Apply classes
-    class SP,CHG,BOOST,SHT,SOIL,DS18 defaultNode;
+    class SP,CHG,BOOST,SHT,SOIL,DS18,DIV defaultNode;
     class BAT batteryNode;
     class ESP mcuNode;
 ```
 
 ## 🔌 Circuit Diagram
 
-![diagram](https://raw.githubusercontent.com/Tarun455/IoT-GDT/fdbe21a6d02bd1b1ef213f42686675bdf2f0059b/assets/circuit_diagram.svg)
+![circuit_diagram](https://github.com/user-attachments/assets/296aa1d9-5caf-42eb-99fe-847b7b38a0d4)
 
 
 ## 🔋 Power System
 
 ### Components
 
-| Component          | Model                  | Function                  |
-|--------------------|------------------------|---------------------------|
-| Solar Panel        | 5V / 6W Polycrystalline| Primary energy source     |
-| Battery            | 3.7V 10000 mAh Li-ion | Energy storage            |
-| Charge Controller  | CN3065                | Battery charging/protection|
-| Boost Converter    | DC-DC Boost            | Converts 3.7V → 5V for ESP32|
+| Component          | Model                          | Function                          |
+|--------------------|--------------------------------|-----------------------------------|
+| Solar Panel       | 5V / 6W Polycrystalline       | Primary energy source             |
+| Battery           | 3.7V 10000 mAh Li-ion         | Energy storage                    |
+| Charge Controller | CN3065                        | Battery charging/protection       |
+| Boost Converter   | DC-DC Boost                   | Converts 3.7V → 5V for ESP32      |
+| Voltage Monitor   | Resistor Divider              | Scales battery voltage for ESP32  |
 
 ### Configuration
 
-- Solar panel to BQ24074 input.
-- Battery to BQ24074 battery terminals.
-- BQ24074 output to boost converter input.
-- Boost converter output fixed to 5.0 V.
-- 5V line to ESP32 VIN.
-- Common ground for all modules.
+* **Solar:** Panel connects to CN3065 inputs.
+* **Charging:** Battery connects to CN3065 battery terminals.
+* **System Power:** CN3065 output connects to Boost Converter input.
+* **Logic Power:** Boost converter output (5.0V) connects to ESP32 VIN.
+* **Monitoring:** Voltage Divider taps into the main battery line before the Boost Converter.
+* **Grounding:** Common ground for all modules.
+
+As you wire this up, how do you envision testing the power flow step-by-step to ensure reliability in variable mountain weather?
 
 ## 📌 ESP32 Pin Configuration
 
 These pins are specific to the NodeMCU board.
 
-| Component          | Pin                              |
-|--------------------|----------------------------------|
-| Soil Moisture      | GPIO 32                          |
-| DS18B20            | GPIO 5                           |
-| SHT40              | I2C (SDA → GPIO 21, SCL → GPIO 22)|
+| Component         | Pin                  | Notes                              |
+|-------------------|----------------------|------------------------------------|
+| Soil Moisture    | GPIO 34             | Analog Input Only (ADC1)           |
+| Battery Voltage  | GPIO 32             | Analog Input (ADC1) via Divider    |
+| DS18B20          | GPIO 5              | OneWire Data                       |
+| SHT40            | I2C (SDA → GPIO 21, SCL → GPIO 22) | 3.3V Logic                         |
 
 All grounds (ESP32, sensors, power) connected together.
 
-## 📡 Sensors
+## 📡 Sensors & Monitors
 
-### SHT40
-Measures ambient temperature/humidity.  
-Interface: I2C (3.3V logic).  
-Connect to ESP32 GPIO 21 (SDA), GPIO 22 (SCL).  
-Add 4.7 kΩ pull-up resistors if not onboard.
+### SHT40 (Air)
+- Measures ambient temperature/humidity.
+- Interface: I2C (3.3V logic).
+- Connect to ESP32 GPIO 21 (SDA), GPIO 22 (SCL).
 
 ### Soil Moisture (Capacitive)
-Output: Analog voltage (0–3V).  
-Connect VCC → 3.3V, GND → GND, OUT → GPIO 32.  
-Avoid resistive sensors (corrode quickly).
+- Output: Analog voltage.
+- Connect VCC → 3.3V, GND → GND, OUT → GPIO 34.
+- Note: GPIO 34 is an input-only pin, ideal for analog sensors.
 
 ### DS18B20 (Soil Temperature)
-Interface: OneWire (GPIO 5).  
-Power: 3.3V or 5V.  
-Add 4.7 kΩ pull-up between data and VCC if not onboard.
+- Interface: OneWire.
+- Connect Data → GPIO 5.
+- Power: 3.3V or 5V.
+- Add 4.7 kΩ pull-up resistor between Data and VCC.
+
+### Battery Voltage Divider
+- Method: Resistor Divider (1/2 Ratio).
+- R1: 100 kΩ (From Bat+)
+- R2: 100 kΩ (To GND)
+- Output: Midpoint connects to GPIO 32.
+- Calculation: Battery Voltage = Read Voltage × 2.
+
+Reflecting on sensor integration, which calibration technique could you experiment with to minimize environmental noise in soil readings?
 
 ## 🚀 Future Hardware Enhancements
 
-| Feature                  | Purpose                          | Status      |
-|--------------------------|----------------------------------|-------------|
-| LoRa module              | Long-range communication         | Planned     |
-| GSM module               | Cellular backup connectivity     | Planned     |
+| Feature       | Purpose                        | Status  |
+|---------------|--------------------------------|---------|
+| LoRa module  | Long-range communication       | Planned |
+| GSM module   | Cellular backup connectivity   | Planned |
 
-## 📋 Verification Checklist
-
-| Test                          | Expected Result |
-|-------------------------------|-----------------|
-| Power from solar to ESP32 stable | ✅             |
-| Sensor readings accurate      | ✅             |
-| Deep sleep wake cycle works   | 🟡 under test  |
-| Wi-Fi connection auto-reconnect| ✅            |
-| Battery charges/discharges correctly | ✅        |
 
 ## 🛒 Purchased Materials Links
 
 [Inventory](https://gramdisha.org/iot-agritech-smallholders/#:~:text=The%20first%20step)
+
+
