@@ -1,5 +1,3 @@
-# Cloud and Data Pipeline
-
 The VARTA system relies on a robust telemetry pipeline to transport environmental data from the edge (agricultural fields) to the cloud. The architecture is built around the **MQTT** protocol — chosen for its lightweight overhead and reliability in constrained network environments — and extends into **Firebase** for real-time application access.
 
 ## 📡 Data Flow Architecture
