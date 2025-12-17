@@ -19,5 +19,5 @@ Each farm node runs on an ESP32 microcontroller that monitors conditions, and up
 VARTA project is developed under a Grant from the [Gram Disha Trust (GDT)](https://gramdisha.org)
 
 **Maintainer:** Tarun  
-
+  
 
