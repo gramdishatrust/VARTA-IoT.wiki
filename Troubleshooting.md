@@ -224,6 +224,44 @@ This validation will be moved into the main Frugal-IoT library later. Once that 
 
 ---
 
+## 8. CN3065 Charger Overvoltage Failure from Solar Panel Peaks
+#### Problem
+Direct connection of the CN3065 charger to the solar panel caused it to blow up during peak sunlight, destroying the module and stopping battery charging.
+#### Cause
+The solar panel, labeled as 6V, outputs up to 11V under strong sunlight (open-circuit voltage exceeding nominal rating). This surpasses the CN3065's input limit of 4.4–6V, causing immediate failure.
+#### Fix
+Added a buck converter to step down the solar panel voltage to ~6V before reaching the CN3065. Use a model rated for at least 1A with 90% efficiency.
+#### Result
+The setup now handles full sun without damage and provides reliable charging up to 500mA. However, in low light or cloudy conditions, the fixed 6V output reduces trickle charge below effective levels, preventing battery recovery.
+#### Status
+🔄 Mitigated
+
+---
+
+## 9. CN3791 12V MPPT Charger Mismatch with Low-Voltage Solar Panel
+#### Problem
+The CN3791 (12V MPPT) charger failed to start when connected to the solar panel, resulting in no charging even under peak sunlight.
+#### Cause
+The charger requires a minimum 12V input to activate MPPT. The panel's maximum output is 11V, falling short of this threshold despite the 6V label.
+#### Fix
+Plan to use the CN3791 6V MPPT variant, designed for voltages greater than 6V to match the panel's range. 
+#### Comparison of MPPT Charger Options
+| Parameter          | CN3791 (12V MPPT) | CN3791 (6V MPPT) |
+|--------------------|-------------------|------------------|
+| Input Range        | 12–18V            | 6–12V            |
+| Low-Light Start    | No                | Yes              |
+| Efficiency         | High (when active)| High             |
+| Fit for Panel      | No                | Expected Yes     |
+| Complexity         | Low               | Low              |
+#### Result
+The 12V version provided no charging, requiring panel upgrades for compatibility. A matched variant could improve yield by 20–50% over linear chargers.
+#### Future
+Field-test the 6V MPPT variant, measuring startup voltage and daily output across varying light conditions.
+#### Status
+🔄 Open
+
+---
+
 ## Future Tracking
 All future entries will follow this format:  
 - **Problem**  
